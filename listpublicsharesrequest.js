@@ -246,7 +246,7 @@ proto.cs3.sharing.link.v1beta1.ListPublicSharesRequest.serializeBinaryToWriter =
  * @private {!Array<!Array<number>>}
  * @const
  */
-proto.cs3.sharing.link.v1beta1.ListPublicSharesRequest.Filter.oneofGroups_ = [[3,4,5]];
+proto.cs3.sharing.link.v1beta1.ListPublicSharesRequest.Filter.oneofGroups_ = [[3,4,5,6]];
 
 /**
  * @enum {number}
@@ -255,7 +255,8 @@ proto.cs3.sharing.link.v1beta1.ListPublicSharesRequest.Filter.TermCase = {
   TERM_NOT_SET: 0,
   RESOURCE_ID: 3,
   OWNER: 4,
-  CREATOR: 5
+  CREATOR: 5,
+  SPACE_ID: 6
 };
 
 /**
@@ -299,7 +300,8 @@ proto.cs3.sharing.link.v1beta1.ListPublicSharesRequest.Filter.toObject = functio
     type: jspb.Message.getFieldWithDefault(msg, 2, 0),
     resourceId: (f = msg.getResourceId()) && proto.cs3.storage.provider.v1beta1.ResourceId.toObject(includeInstance, f),
     owner: (f = msg.getOwner()) && proto.cs3.identity.user.v1beta1.UserId.toObject(includeInstance, f),
-    creator: (f = msg.getCreator()) && proto.cs3.identity.user.v1beta1.UserId.toObject(includeInstance, f)
+    creator: (f = msg.getCreator()) && proto.cs3.identity.user.v1beta1.UserId.toObject(includeInstance, f),
+    spaceId: jspb.Message.getFieldWithDefault(msg, 6, "")
   };
 
   if (includeInstance) {
@@ -354,6 +356,10 @@ proto.cs3.sharing.link.v1beta1.ListPublicSharesRequest.Filter.deserializeBinaryF
       var value = new proto.cs3.identity.user.v1beta1.UserId;
       reader.readMessage(value,proto.cs3.identity.user.v1beta1.UserId.deserializeBinaryFromReader);
       msg.setCreator(value);
+      break;
+    case 6:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setSpaceId(value);
       break;
     default:
       reader.skipField();
@@ -415,6 +421,13 @@ proto.cs3.sharing.link.v1beta1.ListPublicSharesRequest.Filter.serializeBinaryToW
       proto.cs3.identity.user.v1beta1.UserId.serializeBinaryToWriter
     );
   }
+  f = /** @type {string} */ (jspb.Message.getField(message, 6));
+  if (f != null) {
+    writer.writeString(
+      6,
+      f
+    );
+  }
 };
 
 
@@ -425,7 +438,8 @@ proto.cs3.sharing.link.v1beta1.ListPublicSharesRequest.Filter.Type = {
   TYPE_INVALID: 0,
   TYPE_RESOURCE_ID: 1,
   TYPE_OWNER: 2,
-  TYPE_CREATOR: 3
+  TYPE_CREATOR: 3,
+  TYPE_SPACE_ID: 4
 };
 
 /**
@@ -554,6 +568,42 @@ proto.cs3.sharing.link.v1beta1.ListPublicSharesRequest.Filter.prototype.clearCre
  */
 proto.cs3.sharing.link.v1beta1.ListPublicSharesRequest.Filter.prototype.hasCreator = function() {
   return jspb.Message.getField(this, 5) != null;
+};
+
+
+/**
+ * optional string space_id = 6;
+ * @return {string}
+ */
+proto.cs3.sharing.link.v1beta1.ListPublicSharesRequest.Filter.prototype.getSpaceId = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 6, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.cs3.sharing.link.v1beta1.ListPublicSharesRequest.Filter} returns this
+ */
+proto.cs3.sharing.link.v1beta1.ListPublicSharesRequest.Filter.prototype.setSpaceId = function(value) {
+  return jspb.Message.setOneofField(this, 6, proto.cs3.sharing.link.v1beta1.ListPublicSharesRequest.Filter.oneofGroups_[0], value);
+};
+
+
+/**
+ * Clears the field making it undefined.
+ * @return {!proto.cs3.sharing.link.v1beta1.ListPublicSharesRequest.Filter} returns this
+ */
+proto.cs3.sharing.link.v1beta1.ListPublicSharesRequest.Filter.prototype.clearSpaceId = function() {
+  return jspb.Message.setOneofField(this, 6, proto.cs3.sharing.link.v1beta1.ListPublicSharesRequest.Filter.oneofGroups_[0], undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.cs3.sharing.link.v1beta1.ListPublicSharesRequest.Filter.prototype.hasSpaceId = function() {
+  return jspb.Message.getField(this, 6) != null;
 };
 
 
